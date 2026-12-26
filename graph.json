@@ -1,0 +1,403 @@
+{
+  "project": "AI calling agent",
+  "version": "1.8.1",
+  "architecture": "Event-Driven WebSocket Audio Pipeline with Pipecat, Deepgram & Groq",
+  "description": "Real-time ultra-low latency voice conversational calling agent utilizing Pipecat-AI pipeline, Deepgram STT, Groq LLM (Llama 3 8B), Deepgram TTS, and FastAPI WebSocket transport.",
+  "generated_at": "2026-09-24T18:29:42Z",
+  "directed": false,
+  "multigraph": false,
+  "graph": {
+    "name": "AI calling agent"
+  },
+  "stats": {
+    "total_nodes": 11,
+    "total_edges": 12,
+    "subsystems": 4
+  },
+  "groups": {
+    "server": {
+      "name": "FastAPI Web Server",
+      "description": "High-throughput asynchronous ASGI web server and WebSocket broadcaster."
+    },
+    "pipeline": {
+      "name": "Pipecat Pipeline Engine",
+      "description": "Real-time frame routing, VAD speech interruption, and audio serialization."
+    },
+    "ai_services": {
+      "name": "AI Streaming Providers",
+      "description": "Deepgram STT/TTS cloud speech APIs and Groq LPU inference."
+    },
+    "frontend": {
+      "name": "Web Calling Dashboard",
+      "description": "HTML5/ES6 real-time audio visualizer and client dialer."
+    }
+  },
+  "nodes": [
+    {
+      "id": "bot_entry",
+      "label": "bot.py",
+      "type": "entrypoint",
+      "file_type": "code",
+      "group": "server",
+      "path": "bot.py",
+      "description": "FastAPI application entrypoint, WebSocket /ws handler, and Pipecat runner.",
+      "source_file": "bot.py",
+      "norm_label": "bot.py",
+      "community": 501
+    },
+    {
+      "id": "pipecat_pipeline",
+      "label": "Pipeline & Runner",
+      "type": "core_engine",
+      "file_type": "code",
+      "group": "pipeline",
+      "path": "pipecat.pipeline.runner",
+      "description": "Frame streaming pipeline, task scheduler, and speech state manager.",
+      "source_file": "pipecat.pipeline.runner",
+      "norm_label": "pipeline & runner",
+      "community": 350
+    },
+    {
+      "id": "deepgram_stt",
+      "label": "Deepgram STT",
+      "type": "ai_service",
+      "file_type": "code",
+      "group": "ai_services",
+      "path": "pipecat.services.deepgram.stt",
+      "description": "Live streaming speech-to-text transcription engine.",
+      "source_file": "pipecat.services.deepgram.stt",
+      "norm_label": "deepgram stt",
+      "community": 381
+    },
+    {
+      "id": "groq_llm",
+      "label": "Groq LLM (Llama-3)",
+      "type": "ai_service",
+      "file_type": "code",
+      "group": "ai_services",
+      "path": "pipecat.services.groq.llm",
+      "description": "Ultra-fast low-latency generative conversational language model.",
+      "source_file": "pipecat.services.groq.llm",
+      "norm_label": "groq llm (llama-3)",
+      "community": 381
+    },
+    {
+      "id": "deepgram_tts",
+      "label": "Deepgram TTS",
+      "type": "ai_service",
+      "file_type": "code",
+      "group": "ai_services",
+      "path": "pipecat.services.deepgram.tts",
+      "description": "Neural text-to-speech audio frame synthesis provider.",
+      "source_file": "pipecat.services.deepgram.tts",
+      "norm_label": "deepgram tts",
+      "community": 381
+    },
+    {
+      "id": "llm_context",
+      "label": "LLMContext Aggregator",
+      "type": "state_manager",
+      "file_type": "code",
+      "group": "pipeline",
+      "path": "pipecat.processors.aggregators",
+      "description": "Manages conversation turns, system prompt persona, and message history.",
+      "source_file": "pipecat.processors.aggregators",
+      "norm_label": "llmcontext aggregator",
+      "community": 350
+    },
+    {
+      "id": "web_ui_html",
+      "label": "index.html",
+      "type": "frontend_view",
+      "file_type": "code",
+      "group": "frontend",
+      "path": "static/index.html",
+      "description": "Browser calling console with connection status, mute toggle, and waveform.",
+      "source_file": "static/index.html",
+      "norm_label": "index.html",
+      "community": 407
+    },
+    {
+      "id": "web_ui_js",
+      "label": "app.js",
+      "type": "frontend_logic",
+      "file_type": "code",
+      "group": "frontend",
+      "path": "static/app.js",
+      "description": "Web Audio API microphone streamer and PCM WebSocket client.",
+      "source_file": "static/app.js",
+      "norm_label": "app.js",
+      "community": 407
+    },
+    {
+      "id": "web_ui_css",
+      "label": "app.css",
+      "type": "styling",
+      "file_type": "code",
+      "group": "frontend",
+      "path": "static/app.css",
+      "description": "Dark aesthetic styling and responsive audio pulse animation.",
+      "source_file": "static/app.css",
+      "norm_label": "app.css",
+      "community": 407
+    },
+    {
+      "id": "env_config",
+      "label": ".env",
+      "type": "config",
+      "file_type": "config",
+      "group": "server",
+      "path": ".env",
+      "description": "Deepgram and Groq API authentication tokens.",
+      "source_file": ".env",
+      "norm_label": ".env",
+      "community": 501
+    },
+    {
+      "id": "dockerfile",
+      "label": "Dockerfile",
+      "type": "devops",
+      "file_type": "config",
+      "group": "server",
+      "path": "Dockerfile",
+      "description": "Docker container build specification.",
+      "source_file": "Dockerfile",
+      "norm_label": "dockerfile",
+      "community": 501
+    }
+  ],
+  "edges": [
+    {
+      "source": "web_ui_html",
+      "target": "web_ui_js",
+      "type": "loads",
+      "label": "Script Exec",
+      "protocol": "DOM",
+      "kind": "loads",
+      "weight": 1.0
+    },
+    {
+      "source": "web_ui_html",
+      "target": "web_ui_css",
+      "type": "applies",
+      "label": "CSS Link",
+      "protocol": "DOM",
+      "kind": "applies",
+      "weight": 1.0
+    },
+    {
+      "source": "web_ui_js",
+      "target": "bot_entry",
+      "type": "streams_audio",
+      "label": "WS /ws (PCM Audio)",
+      "protocol": "WebSocket",
+      "kind": "streams_audio",
+      "weight": 1.0
+    },
+    {
+      "source": "bot_entry",
+      "target": "pipecat_pipeline",
+      "type": "routes",
+      "label": "InputAudioRawFrame",
+      "protocol": "Async Queue",
+      "kind": "routes",
+      "weight": 1.0
+    },
+    {
+      "source": "pipecat_pipeline",
+      "target": "deepgram_stt",
+      "type": "streams",
+      "label": "Audio Chunks",
+      "protocol": "WSS /deepgram",
+      "kind": "streams",
+      "weight": 1.0
+    },
+    {
+      "source": "deepgram_stt",
+      "target": "llm_context",
+      "type": "emits",
+      "label": "TranscriptionFrame",
+      "protocol": "Frame Event",
+      "kind": "emits",
+      "weight": 1.0
+    },
+    {
+      "source": "llm_context",
+      "target": "groq_llm",
+      "type": "dispatches",
+      "label": "LLMMessagesAppendFrame",
+      "protocol": "Groq REST",
+      "kind": "dispatches",
+      "weight": 1.0
+    },
+    {
+      "source": "groq_llm",
+      "target": "deepgram_tts",
+      "type": "streams_text",
+      "label": "LLMTextFrame",
+      "protocol": "Frame Event",
+      "kind": "streams_text",
+      "weight": 1.0
+    },
+    {
+      "source": "deepgram_tts",
+      "target": "pipecat_pipeline",
+      "type": "synthesizes",
+      "label": "OutputAudioRawFrame",
+      "protocol": "WSS /tts",
+      "kind": "synthesizes",
+      "weight": 1.0
+    },
+    {
+      "source": "pipecat_pipeline",
+      "target": "bot_entry",
+      "type": "relays",
+      "label": "Synthetic Audio",
+      "protocol": "WebSocket",
+      "kind": "relays",
+      "weight": 1.0
+    },
+    {
+      "source": "bot_entry",
+      "target": "web_ui_js",
+      "type": "plays_audio",
+      "label": "Binary Audio Frame",
+      "protocol": "WebSocket",
+      "kind": "plays_audio",
+      "weight": 1.0
+    },
+    {
+      "source": "bot_entry",
+      "target": "env_config",
+      "type": "loads",
+      "label": "load_dotenv()",
+      "protocol": "File I/O",
+      "kind": "loads",
+      "weight": 1.0
+    }
+  ],
+  "links": [
+    {
+      "source": "web_ui_html",
+      "target": "web_ui_js",
+      "type": "loads",
+      "label": "Script Exec",
+      "protocol": "DOM",
+      "kind": "loads",
+      "weight": 1.0
+    },
+    {
+      "source": "web_ui_html",
+      "target": "web_ui_css",
+      "type": "applies",
+      "label": "CSS Link",
+      "protocol": "DOM",
+      "kind": "applies",
+      "weight": 1.0
+    },
+    {
+      "source": "web_ui_js",
+      "target": "bot_entry",
+      "type": "streams_audio",
+      "label": "WS /ws (PCM Audio)",
+      "protocol": "WebSocket",
+      "kind": "streams_audio",
+      "weight": 1.0
+    },
+    {
+      "source": "bot_entry",
+      "target": "pipecat_pipeline",
+      "type": "routes",
+      "label": "InputAudioRawFrame",
+      "protocol": "Async Queue",
+      "kind": "routes",
+      "weight": 1.0
+    },
+    {
+      "source": "pipecat_pipeline",
+      "target": "deepgram_stt",
+      "type": "streams",
+      "label": "Audio Chunks",
+      "protocol": "WSS /deepgram",
+      "kind": "streams",
+      "weight": 1.0
+    },
+    {
+      "source": "deepgram_stt",
+      "target": "llm_context",
+      "type": "emits",
+      "label": "TranscriptionFrame",
+      "protocol": "Frame Event",
+      "kind": "emits",
+      "weight": 1.0
+    },
+    {
+      "source": "llm_context",
+      "target": "groq_llm",
+      "type": "dispatches",
+      "label": "LLMMessagesAppendFrame",
+      "protocol": "Groq REST",
+      "kind": "dispatches",
+      "weight": 1.0
+    },
+    {
+      "source": "groq_llm",
+      "target": "deepgram_tts",
+      "type": "streams_text",
+      "label": "LLMTextFrame",
+      "protocol": "Frame Event",
+      "kind": "streams_text",
+      "weight": 1.0
+    },
+    {
+      "source": "deepgram_tts",
+      "target": "pipecat_pipeline",
+      "type": "synthesizes",
+      "label": "OutputAudioRawFrame",
+      "protocol": "WSS /tts",
+      "kind": "synthesizes",
+      "weight": 1.0
+    },
+    {
+      "source": "pipecat_pipeline",
+      "target": "bot_entry",
+      "type": "relays",
+      "label": "Synthetic Audio",
+      "protocol": "WebSocket",
+      "kind": "relays",
+      "weight": 1.0
+    },
+    {
+      "source": "bot_entry",
+      "target": "web_ui_js",
+      "type": "plays_audio",
+      "label": "Binary Audio Frame",
+      "protocol": "WebSocket",
+      "kind": "plays_audio",
+      "weight": 1.0
+    },
+    {
+      "source": "bot_entry",
+      "target": "env_config",
+      "type": "loads",
+      "label": "load_dotenv()",
+      "protocol": "File I/O",
+      "kind": "loads",
+      "weight": 1.0
+    }
+  ],
+  "data_flows": [
+    {
+      "name": "Real-Time Conversational Turn",
+      "steps": [
+        "1. User speaks into browser microphone; Web Audio API captures PCM 16kHz",
+        "2. app.js streams binary audio frames over WebSocket to FastAPI /ws endpoint",
+        "3. Pipecat pipeline dispatches frames to Deepgram STT service",
+        "4. Deepgram produces final transcription; user aggregator updates conversation context",
+        "5. Context is dispatched to Groq LPU engine running Llama-3 for instantaneous token streaming",
+        "6. Generated text tokens piped directly to Deepgram TTS for streaming audio synthesis",
+        "7. Audio playback frames streamed back to browser and rendered smoothly via Web Audio API"
+      ]
+    }
+  ]
+}

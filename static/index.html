@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AuraVoice - Real-Time AI Calling Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/app.css" />
+</head>
+<body>
+  <div class="app-background">
+    <div class="glow-sphere sphere-1"></div>
+    <div class="glow-sphere sphere-2"></div>
+    <div class="glow-sphere sphere-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Top Navigation Bar -->
+    <header class="app-header">
+      <div class="brand-section">
+        <div class="logo-badge">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+            <line x1="12" y1="19" x2="12" y2="22" />
+            <line x1="8" y1="22" x2="16" y2="22" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">AuraVoice <span class="badge-ai">AI AGENT</span></h1>
+          <p class="brand-subtitle">Ultra-Low Latency Voice Pipeline &bull; Groq &bull; Deepgram</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="connectionStatusBadge" class="status-badge status-idle">
+          <span class="status-dot"></span>
+          <span id="statusText">Ready</span>
+        </div>
+        <button id="btnSettings" class="btn-icon" title="Agent Settings">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="main-layout">
+      <!-- Left / Center: Interactive Voice Orb & Live Waveform -->
+      <section class="voice-stage card-glass">
+        <div class="stage-header">
+          <div class="persona-indicator">
+            <span class="persona-label">ACTIVE PERSONA</span>
+            <span id="activePersonaName" class="persona-val">Customer Support Assistant</span>
+          </div>
+          <div class="call-timer-container">
+            <span class="timer-dot"></span>
+            <span id="callTimer">00:00</span>
+          </div>
+        </div>
+
+        <!-- Dynamic AI Orb & Canvas -->
+        <div class="orb-container">
+          <div id="aiOrb" class="ai-orb state-idle">
+            <div class="orb-core"></div>
+            <div class="orb-ring ring-1"></div>
+            <div class="orb-ring ring-2"></div>
+            <div class="orb-ring ring-3"></div>
+            <div class="orb-sparkles"></div>
+          </div>
+          <canvas id="visualizerCanvas" width="600" height="120"></canvas>
+          <div id="orbStateLabel" class="orb-state-caption">Click Start Call to Begin</div>
+        </div>
+
+        <!-- Call Control Actions Bar -->
+        <div class="controls-toolbar">
+          <button id="btnMute" class="control-btn btn-secondary" disabled title="Mute Microphone">
+            <svg id="iconMicOn" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+              <line x1="8" y1="22" x2="16" y2="22" />
+            </svg>
+            <svg id="iconMicOff" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="1" y1="1" x2="23" y2="23" />
+              <path d="M9 9v3a3 3 0 0 0 5.12 2.12M15 9.34V5a3 3 0 0 0-5.94-.6" />
+              <path d="M17 16.95A7 7 0 0 1 5 12v-2m14 0v2a7 7 0 0 1-.11 1.23" />
+              <line x1="12" y1="19" x2="12" y2="22" />
+              <line x1="8" y1="22" x2="16" y2="22" />
+            </svg>
+            <span id="muteLabel">Mute</span>
+          </button>
+
+          <button id="btnCall" class="control-btn btn-call-primary">
+            <svg id="iconCall" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span id="callBtnText">Start Call</span>
+          </button>
+
+          <button id="btnInterrupt" class="control-btn btn-secondary" disabled title="Interrupt AI Speech">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="6" y="4" width="4" height="16" rx="1"/>
+              <rect x="14" y="4" width="4" height="16" rx="1"/>
+            </svg>
+            <span>Interrupt</span>
+          </button>
+        </div>
+
+        <!-- Telemetry & Latency Metrics Bar -->
+        <div class="metrics-bar">
+          <div class="metric-item">
+            <span class="metric-label">STT Model</span>
+            <span class="metric-val">Deepgram Nova-2</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">LLM Engine</span>
+            <span class="metric-val">Groq Llama 3</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Voice Model</span>
+            <span id="metricVoiceName" class="metric-val">Aura Asteria</span>
+          </div>
+          <div class="metric-item">
+            <span class="metric-label">Audio Sample</span>
+            <span class="metric-val">16 kHz PCM</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Real-Time Live Transcript Feed -->
+      <section class="transcript-stage card-glass">
+        <div class="transcript-header">
+          <div class="transcript-title-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+            <h2>Live Conversation Feed</h2>
+          </div>
+          <button id="btnClearChat" class="btn-text" title="Clear chat history">Clear</button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages-container">
+          <div class="empty-state" id="emptyStatePlaceholder">
+            <div class="empty-icon-wrap">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" y1="19" x2="12" y2="23"/>
+                <line x1="8" y1="23" x2="16" y2="23"/>
+              </svg>
+            </div>
+            <p class="empty-heading">No active call</p>
+            <p class="empty-sub">Click "Start Call" and speak to your AI agent in real-time.</p>
+          </div>
+        </div>
+
+        <div id="typingIndicator" class="typing-indicator hidden">
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="typing-text">AI is thinking...</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-overlay hidden">
+    <div class="modal-card card-glass">
+      <div class="modal-header">
+        <h3>Agent & Voice Settings</h3>
+        <button id="btnCloseSettings" class="btn-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="personaSelect">Persona Preset</label>
+          <select id="personaSelect" class="form-select">
+            <option value="support" selected>Customer Support & Helpdesk</option>
+            <option value="sales">Sales & Meeting Scheduler</option>
+            <option value="assistant">Executive Voice Assistant</option>
+            <option value="casual">Casual Conversational Friend</option>
+            <option value="custom">Custom Prompt...</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="voiceSelect">Deepgram Aura Voice</label>
+          <select id="voiceSelect" class="form-select">
+            <option value="aura-asteria-en" selected>Asteria (Female - Warm, Natural)</option>
+            <option value="aura-luna-en">Luna (Female - Friendly, Crisp)</option>
+            <option value="aura-stella-en">Stella (Female - Expressive)</option>
+            <option value="aura-athena-en">Athena (Female - Calm & Formal)</option>
+            <option value="aura-orion-en">Orion (Male - Professional, Confident)</option>
+            <option value="aura-arcas-en">Arcas (Male - Crisp & Clear)</option>
+            <option value="aura-perseus-en">Perseus (Male - Engaging)</option>
+            <option value="aura-angus-en">Angus (Male - Warm & Deep)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="customPrompt">System Prompt</label>
+          <textarea id="customPrompt" class="form-textarea" rows="4"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnSaveSettings" class="control-btn btn-call-primary">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
